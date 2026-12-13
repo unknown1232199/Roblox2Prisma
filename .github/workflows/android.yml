@@ -36,7 +36,9 @@ jobs:
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
+        env:
+          ROBLOX2PRISMA_API_BASE_URL: ${{ vars.ROBLOX2PRISMA_API_BASE_URL }}
+        run: gradle --no-daemon assembleDebug -PROBLOX2PRISMA_API_BASE_URL="$ROBLOX2PRISMA_API_BASE_URL"
       - uses: actions/upload-artifact@v4
         with:
           name: Roblox2Prisma-debug
