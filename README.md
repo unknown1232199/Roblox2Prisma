@@ -2,23 +2,53 @@
 
 Convert Roblox avatars and 3D models into rigged, animation-ready assets for Prisma3D.
 
-Roblox2Prisma currently includes a FastAPI foundation and a responsive browser UI mockup. The mockup is a real frontend shell, but its 3D viewer, conversion engine, rig analysis and export pipeline are not implemented yet.
+Roblox2Prisma includes a FastAPI backend foundation, a browser UI prototype and a native Android application built with Kotlin and Jetpack Compose.
+
+## Native Android app
+
+The Android app currently provides:
+
+- Native navigation for Home, Library, Rig Testing Lab and Settings.
+- Roblox username lookup through the configured FastAPI service.
+- Persistent local library for saved avatar metadata and imported model-file references.
+- Android document picker for GLB, glTF and FBX files.
+- Local metadata diagnostics that clearly distinguish known information from unavailable skeleton/mesh data.
+- API configuration status and local-library management.
+
+Imported GLB/glTF/FBX files are registered by URI; this milestone does not yet parse their geometry, display them in a 3D viewport, convert them or export a modified model. The Rig Lab currently diagnoses the available Roblox avatar metadata only. These limitations are shown in the app rather than presenting placeholder results as real conversions.
 
 ## Current milestone
 
 - [x] FastAPI service and Roblox username resolution.
 - [x] Public avatar metadata endpoint.
-- [x] Responsive Spanish-first UI mockup.
-- [x] Navigation for Home, Library, Rig Testing Lab and Settings.
-- [x] Live username lookup connected to the existing API.
-- [x] Explicit demo-only state for the placeholder viewer and rig tests.
-- [ ] Avatar mesh retrieval and permission-aware asset pipeline.
-- [ ] Real 3D viewer and model conversion.
-- [ ] Automated rig analysis and safe repair.
-- [ ] Prisma3D import/export compatibility tests.
-- [ ] Android application packaging and update flow.
+- [x] Responsive Spanish-first browser UI prototype.
+- [x] Native Android app shell and navigation.
+- [x] Native Roblox lookup screen.
+- [x] Persistent offline library for avatar metadata and model references.
+- [x] Native file selection for GLB, glTF and FBX.
+- [x] Metadata-based rig diagnostics with explicit unsupported-data reporting.
+- [x] Android debug APK workflow and CI.
+- [ ] Actual avatar mesh retrieval and permission-aware asset pipeline.
+- [ ] Native 3D viewport and model parsing.
+- [ ] Automated skeleton analysis, rig validation and safe repair.
+- [ ] Real conversion pipeline and Prisma3D import/export compatibility tests.
+- [ ] Signed release APK and in-app update flow.
 
-## Run locally
+## Build the Android app
+
+The Android project uses Kotlin, Jetpack Compose, Java 17 and Android SDK 35.
+
+Set the API URL when building:
+
+```bash
+gradle --no-daemon assembleDebug -PROBLOX2PRISMA_API_BASE_URL="https://your-api.example/"
+```
+
+The value must be an HTTPS base URL ending in `/`. GitHub Actions reads the repository variable `ROBLOX2PRISMA_API_BASE_URL`. If it is unset, local library features still work, while Roblox lookup explains that the backend has not been configured.
+
+The Android workflow uploads a debug APK as a GitHub Actions artifact. Release signing and update delivery are separate work and are not enabled yet.
+
+## Run the backend locally
 
 Requires Python 3.11 or newer.
 
@@ -45,9 +75,9 @@ Roblox's documented glTF export supports meshes, textures, rigging/skinning, ver
 
 Prisma3D format support must be validated against real imports. FBX and glTF/GLB are candidate targets, not a promise that every feature is preserved by every Prisma3D version.
 
-## UI mockup status
+## Browser prototype
 
-The current viewer uses a CSS character placeholder. The Rig Testing Lab runs an illustrative UI simulation only. Neither feature validates or converts an actual 3D model yet.
+The files under `web/` remain a browser design prototype. They are not embedded in the native Android app.
 
 ## Responsible use
 
