@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="Roblox2Prisma — convierte y prepara avatares 3D para Prisma3D.">
+  <title>Roblox2Prisma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#inicio"><span class="brand-mark"><span></span><span></span><span></span></span><span>roblox<span class="brand-light">2</span>prisma</span></a>
+    <div class="side-label">ESPACIO DE TRABAJO</div>
+    <nav class="side-nav" aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio" data-page="inicio"><span>⌂</span> Inicio</a>
+      <a class="nav-link" href="#biblioteca" data-page="biblioteca"><span>▦</span> Biblioteca</a>
+      <a class="nav-link" href="#laboratorio" data-page="laboratorio"><span>⌘</span> Rig Testing Lab</a>
+      <a class="nav-link" href="#ajustes" data-page="ajustes"><span>⚙</span> Ajustes</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="server-indicator"><i></i><span><b>API conectada</b><small>Comprobando servicio…</small></span></div>
+      <div class="user-chip"><div class="user-avatar">U</div><span><b>Modo invitado</b><small>Sin cuenta necesaria</small></span><span class="dots">•••</span></div>
+    </div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb-page">Inicio</b></div><div class="top-actions"><span class="version-pill">PREVIEW 0.1</span><button class="icon-button" id="theme-toggle" aria-label="Cambiar tema">◐</button></div></header>
+    <section class="page active" id="page-inicio">
+      <div class="welcome-row"><div><div class="eyebrow"><i></i> AVATAR WORKSPACE</div><h1>Tu avatar. En 3D.<br><span>Listo para Prisma.</span></h1><p class="lead">Busca un personaje de Roblox y prepara su conversión en un solo lugar.</p></div><div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">R<span>2</span>P</div><div class="orbit-dot"></div></div></div>
+      <div class="search-panel panel"><div class="panel-heading"><div><span class="step-tag">01 / IMPORTAR</span><h2>Encontrar avatar</h2></div><span class="online-tag"><i></i> Roblox online</span></div>
+        <form id="search-form" class="search-form"><label class="sr-only" for="username">Nombre de usuario de Roblox</label><span class="search-symbol">⌕</span><input id="username" name="username" placeholder="Escribe un username de Roblox..." maxlength="20" autocomplete="off" required><button class="primary-button" id="search-button" type="submit">Buscar avatar <span>→</span></button></form>
+        <p class="field-hint">Usa el nombre de usuario, no el nombre para mostrar. Nunca te pediremos tu contraseña.</p><div id="search-feedback" class="feedback" role="status" aria-live="polite"></div>
+      </div>
+      <div class="section-heading"><div><span class="step-tag">02 / PREPARAR</span><h2>Tu espacio de trabajo</h2></div><span class="muted">Vista previa de la experiencia</span></div>
+      <div class="workspace-grid">
+        <article class="preview-card panel"><div class="card-topline"><span>VISTA PREVIA DEL AVATAR</span><span class="live-dot">● DEMO</span></div>
+          <div class="avatar-stage"><div class="stage-grid"></div><div class="avatar-figure" id="avatar-figure"><div class="avatar-head"><div class="avatar-face"><i></i><i></i><b></b></div></div><div class="avatar-body"><div class="shirt-mark">R</div></div><div class="avatar-arm arm-left"></div><div class="avatar-arm arm-right"></div><div class="avatar-leg leg-left"></div><div class="avatar-leg leg-right"></div></div><span class="stage-axis axis-x">X</span><span class="stage-axis axis-y">Y</span><span class="stage-axis axis-z">Z</span><div class="stage-caption">AVATAR PLACEHOLDER <span>•</span> 3D VIEWER PENDIENTE</div></div>
+          <div class="preview-footer"><div><b id="avatar-name">Sin avatar seleccionado</b><small id="avatar-subtitle">Busca un username para comenzar</small></div><button class="subtle-button" id="reset-preview">Restablecer ↺</button></div>
+        </article>
+        <article class="pipeline-card panel"><div class="card-topline"><span>PIPELINE DE CONVERSIÓN</span><span class="muted">01—04</span></div><div class="pipeline-list">
+          <div class="pipeline-step current"><span class="pipeline-icon">⌕</span><div><b>Buscar avatar</b><small>Resolver usuario y metadatos</small></div><span class="step-state">ACTUAL</span></div>
+          <div class="pipeline-step"><span class="pipeline-icon">◇</span><div><b>Preparar modelo</b><small>Geometría, materiales y texturas</small></div><span class="step-state">PENDIENTE</span></div>
+          <div class="pipeline-step"><span class="pipeline-icon">♧</span><div><b>Validar rig</b><small>Huesos, pesos y movimiento</small></div><span class="step-state">PENDIENTE</span></div>
+          <div class="pipeline-step"><span class="pipeline-icon">⇧</span><div><b>Exportar</b><small>Formato compatible con Prisma3D</small></div><span class="step-state">PENDIENTE</span></div>
+        </div><div class="pipeline-note"><span>✦</span> La conversión 3D todavía no está conectada. Esta maqueta muestra el flujo previsto.</div></article>
+      </div>
+      <div class="stats-row"><div class="stat-card panel"><span class="stat-icon">▦</span><div><b id="stat-models">0</b><small>Modelos guardados</small></div></div><div class="stat-card panel"><span class="stat-icon">♧</span><div><b>—</b><small>Rig checks</small></div></div><div class="stat-card panel"><span class="stat-icon">⇧</span><div><b>GLB</b><small>Formato objetivo</small></div></div></div>
+    </section>
+    <section class="page" id="page-biblioteca"><div class="page-title-row"><div><div class="eyebrow">TUS ARCHIVOS</div><h1>Biblioteca</h1><p class="lead">Tus avatares convertidos y listos para revisar.</p></div><span class="count-pill">0 modelos</span></div><div class="empty-state panel"><div class="empty-art">▦</div><h2>Tu biblioteca está vacía</h2><p>Cuando conviertas un avatar, aparecerá aquí con su vista previa, formato y estado de validación.</p><a href="#inicio" class="primary-button link-button">Buscar un avatar <span>→</span></a></div></section>
+    <section class="page" id="page-laboratorio"><div class="page-title-row"><div><div class="eyebrow">CONTROL DE CALIDAD</div><h1>Rig Testing Lab</h1><p class="lead">Pruebas automáticas de estructura, articulaciones y deformación.</p></div><span class="status-pill pending">ESPERANDO MODELO</span></div>
+      <div class="lab-grid"><article class="panel lab-overview"><div class="panel-heading"><div><span class="step-tag">TEST SUITE / ALL</span><h2>Pruebas de movimiento</h2></div><span class="lab-symbol">♧</span></div><div class="test-list">
+        <div class="test-row"><span>01</span><div><b>Jerarquía del esqueleto</b><small>Huesos, conexiones y nombres</small></div><em>Preparado</em></div><div class="test-row"><span>02</span><div><b>Articulaciones</b><small>Rotaciones y límites articulares</small></div><em>Preparado</em></div><div class="test-row"><span>03</span><div><b>Ciclo de movimiento</b><small>Caminar, correr, saltar y girar</small></div><em>Preparado</em></div><div class="test-row"><span>04</span><div><b>Deformaciones extremas</b><small>Estiramiento, pesos y simetría</small></div><em>Preparado</em></div><div class="test-row"><span>05</span><div><b>Integridad de malla</b><small>Vértices sueltos y zonas desconectadas</small></div><em>Preparado</em></div>
+      </div><button class="primary-button full-button" id="run-tests">Ejecutar demo de pruebas <span>→</span></button><p class="field-hint">La ejecución actual es demostrativa; todavía no analiza un rig real.</p></article>
+      <article class="panel skeleton-panel"><div class="card-topline"><span>ESQUELETO / FULL VIEW</span><span class="muted">R15 · DEMO</span></div><div class="skeleton-stage"><div class="skeleton-person"><i class="bone head"></i><i class="bone spine"></i><i class="bone shoulder"></i><i class="bone arm-a"></i><i class="bone arm-b"></i><i class="bone hip"></i><i class="bone leg-a"></i><i class="bone leg-b"></i></div><span class="bone-label label-head">Head</span><span class="bone-label label-arm">LeftArm</span><span class="bone-label label-leg">RightLeg</span></div><div class="test-result" id="test-result"><span class="result-mark">—</span><div><b>Sin pruebas ejecutadas</b><small>Selecciona un modelo para comenzar.</small></div></div></article></div>
+    </section>
+    <section class="page" id="page-ajustes"><div class="page-title-row"><div><div class="eyebrow">PREFERENCIAS</div><h1>Ajustes</h1><p class="lead">Configuración general de Roblox2Prisma.</p></div></div><div class="settings-list panel">
+      <div class="setting-row"><div><b>Idioma</b><small>Idioma de la interfaz</small></div><span>Español ▾</span></div><div class="setting-row"><div><b>Apariencia</b><small>Adaptada al tema del dispositivo</small></div><span>Automática</span></div><div class="setting-row"><div><b>Calidad de vista previa</b><small>Equilibrio entre calidad y rendimiento</small></div><span>Adaptativa</span></div><div class="setting-row"><div><b>Diagnósticos</b><small>Detalles técnicos expandibles</small></div><span>Avanzados</span></div><div class="setting-row"><div><b>Actualizaciones</b><small>Preguntar antes de instalar</small></div><span>Estables</span></div>
+    </div><div class="notice-panel"><b>Estado del proyecto</b><p>Esta es una maqueta de interfaz. La conversión de modelos, el editor 3D y el instalador APK se desarrollarán y probarán en fases posteriores.</p></div></section>
+    <footer class="footer"><span>ROBLOX2PRISMA</span><span>Hecho para crear, probar y exportar.</span></footer>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="Navegación móvil"><a class="active" href="#inicio" data-page="inicio"><span>⌂</span>Inicio</a><a href="#biblioteca" data-page="biblioteca"><span>▦</span>Biblioteca</a><a href="#laboratorio" data-page="laboratorio"><span>⌘</span>Rig Lab</a><a href="#ajustes" data-page="ajustes"><span>⚙</span>Ajustes</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div><script src="/app.js" defer></script>
+</body></html>
