@@ -88,3 +88,8 @@ The files under `web/` remain a browser design prototype. They are not embedded 
 ## Responsible use
 
 Only process avatars and models you have permission to use. Respect Roblox's terms, asset permissions, creator rights and Prisma3D's supported import formats. Do not use this project to bypass private asset access or experience permissions.
+
+
+## Android updates
+
+See [Android release and in-app update setup](docs/android-updates.md) for signing-key setup, GitHub Releases publishing, and the in-app update prompt.
