@@ -154,7 +154,7 @@ private fun HomeScreen(modifier: Modifier = Modifier, onSaved: () -> Unit) {
                             avatar = details
                             message = "Metadatos recibidos. Guardalos en la biblioteca para consultarlos sin conexión."
                         } catch (error: Exception) {
-                            message = error.message ?: "No se pudo consultar el backend."
+                            message = readableApiError(error)
                         } finally {
                             busy = false
                         }
