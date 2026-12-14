@@ -64,6 +64,7 @@ private val Muted = Color(0xFFB6B3C2)
 fun Roblox2PrismaApp() {
     var selectedTab by remember { mutableStateOf(0) }
     var refreshKey by remember { mutableStateOf(0) }
+    var viewerEntry by remember { mutableStateOf<LibraryEntry?>(null) }
     MaterialTheme(colorScheme = darkColorScheme(
         primary = Accent,
         background = AppBackground,
@@ -86,11 +87,21 @@ fun Roblox2PrismaApp() {
                 }
             }
         ) { padding ->
-            when (selectedTab) {
-                0 -> HomeScreen(Modifier.padding(padding), onSaved = { refreshKey++ })
-                1 -> LibraryScreen(Modifier.padding(padding), refreshKey, onChanged = { refreshKey++ })
-                2 -> RigLabScreen(Modifier.padding(padding), refreshKey)
-                else -> SettingsScreen(Modifier.padding(padding), onCleared = { refreshKey++ })
+            val currentModel = viewerEntry
+            if (currentModel != null) {
+                ModelViewerScreen(
+                    entry = currentModel,
+                    modifier = Modifier.padding(padding),
+                    onBack = { viewerEntry = null }
+                )
+            } else {
+                when (selectedTab) {
+                    0 -> HomeScreen(Modifier.padding(padding), onSaved = { refreshKey++ })
+                    1 -> LibraryScreen(Modifier.padding(padding), refreshKey,
+                        onChanged = { refreshKey++ }, onOpenModel = { viewerEntry = it })
+                    2 -> RigLabScreen(Modifier.padding(padding), refreshKey)
+                    else -> SettingsScreen(Modifier.padding(padding), onCleared = { refreshKey++ })
+                }
             }
         }
     }
@@ -175,7 +186,7 @@ private fun HomeScreen(modifier: Modifier = Modifier, onSaved: () -> Unit) {
 }
 
 @Composable
-private fun LibraryScreen(modifier: Modifier = Modifier, refreshKey: Int, onChanged: () -> Unit) {
+private fun LibraryScreen(modifier: Modifier = Modifier, refreshKey: Int, onChanged: () -> Unit, onOpenModel: (LibraryEntry) -> Unit) {
     val context = LocalContext.current
     var entries by remember { mutableStateOf(LocalLibraryStore.load(context)) }
     var importMessage by remember { mutableStateOf("Importá archivos GLB, glTF o FBX para registrarlos localmente.") }
@@ -217,7 +228,9 @@ private fun LibraryScreen(modifier: Modifier = Modifier, refreshKey: Int, onChan
                             Text(entry.subtitle, color = Muted)
                             Text(entry.status, color = Accent, style = MaterialTheme.typography.bodySmall)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                if (entry.kind == "file") {
+                                if (entry.kind == "file" && entry.detail.lowercase() in setOf("glb", "gltf")) {
+                                    TextButton(onClick = { onOpenModel(entry) }) { Text("Ver en 3D") }
+                                } else if (entry.kind == "file") {
                                     TextButton(onClick = {
                                         try {
                                             val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -228,7 +241,7 @@ private fun LibraryScreen(modifier: Modifier = Modifier, refreshKey: Int, onChan
                                         } catch (_: Exception) {
                                             importMessage = "No hay una aplicación compatible para abrir este archivo."
                                         }
-                                    }) { Text("Abrir archivo") }
+                                    }) { Text("Abrir con otra app") }
                                 }
                                 TextButton(onClick = {
                                     LocalLibraryStore.delete(context, entry.id)
