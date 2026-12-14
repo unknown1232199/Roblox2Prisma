@@ -1,6 +1,8 @@
 package com.unknown.roblox2prisma
 
 import com.google.gson.annotations.SerializedName
+import com.google.gson.JsonParser
+import retrofit2.HttpException
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
@@ -42,4 +44,23 @@ object ApiProvider {
             .build()
             .create(RobloxApi::class.java)
     }
+}
+
+fun readableApiError(error: Throwable): String {
+    if (error is HttpException) {
+        val detail = try {
+            val body = error.response()?.errorBody()?.string()
+            body?.let { JsonParser.parseString(it).asJsonObject.get("detail")?.asString }
+        } catch (_: Exception) {
+            null
+        }
+        if (!detail.isNullOrBlank()) return detail
+        return when (error.code()) {
+            404 -> "No se encontró ese usuario de Roblox."
+            429 -> "Roblox está limitando las consultas. Esperá un momento y volvé a intentar."
+            in 500..599 -> "El servicio de Roblox no está disponible temporalmente. Intentá más tarde."
+            else -> "La API respondió con HTTP ${error.code()}."
+        }
+    }
+    return error.localizedMessage ?: "No se pudo completar la consulta."
 }
