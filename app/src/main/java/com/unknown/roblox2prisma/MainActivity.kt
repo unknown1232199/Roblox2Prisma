@@ -53,6 +53,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent { Roblox2PrismaApp() }
     }
+
+    override fun onResume() {
+        super.onResume()
+        AppUpdateManager.installPendingIfAllowed(this)
+    }
 }
 
 private val AppBackground = Color(0xFF101116)
@@ -72,6 +77,7 @@ fun Roblox2PrismaApp() {
         onBackground = Color(0xFFF4F2FA),
         onSurface = Color(0xFFF4F2FA)
     )) {
+        AppUpdatePrompt()
         Scaffold(
             containerColor = AppBackground,
             bottomBar = {
