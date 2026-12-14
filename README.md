@@ -12,10 +12,11 @@ The Android app currently provides:
 - Roblox username lookup through the configured FastAPI service.
 - Persistent local library for saved avatar metadata and imported model-file references.
 - Android document picker for GLB, glTF and FBX files.
+- Native Filament 3D viewport for GLB/glTF with orbit and pinch-zoom gestures.
 - Local metadata diagnostics that clearly distinguish known information from unavailable skeleton/mesh data.
 - API configuration status and local-library management.
 
-Imported GLB/glTF/FBX files are registered by URI; this milestone does not yet parse their geometry, display them in a 3D viewport, convert them or export a modified model. The Rig Lab currently diagnoses the available Roblox avatar metadata only. These limitations are shown in the app rather than presenting placeholder results as real conversions.
+GLB/glTF files are loaded from their persisted Android document URI into the native Filament viewport. FBX files remain registered and can be opened in an external app, but are not parsed by the integrated viewer. This milestone does not yet convert models or export modified geometry. The Rig Lab currently diagnoses the available Roblox avatar metadata only. These limitations are shown in the app rather than presenting placeholder results as real conversions.
 
 ## Current milestone
 
@@ -29,7 +30,8 @@ Imported GLB/glTF/FBX files are registered by URI; this milestone does not yet p
 - [x] Metadata-based rig diagnostics with explicit unsupported-data reporting.
 - [x] Android debug APK workflow and CI.
 - [ ] Actual avatar mesh retrieval and permission-aware asset pipeline.
-- [ ] Native 3D viewport and model parsing.
+- [x] Native GLB/glTF 3D viewport with touch orbit and zoom.
+- [ ] FBX parsing and native viewport support.
 - [ ] Automated skeleton analysis, rig validation and safe repair.
 - [ ] Real conversion pipeline and Prisma3D import/export compatibility tests.
 - [ ] Signed release APK and in-app update flow.
