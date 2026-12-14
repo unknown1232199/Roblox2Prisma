@@ -9,14 +9,14 @@ from app.roblox.schemas import AvatarMetadata, RobloxUser
 app = FastAPI(
     title="Roblox2Prisma API",
     description="Roblox avatar discovery and conversion pipeline.",
-    version="0.2.0",
+    version="0.3.0",
 )
 roblox = RobloxClient()
 
 
 @app.get("/api/health")
 async def health() -> dict[str, str]:
-    return {"status": "ok", "service": "Roblox2Prisma", "version": "0.2.0"}
+    return {"status": "ok", "service": "Roblox2Prisma", "version": "0.3.0"}
 
 
 @app.get("/api/roblox/users/resolve", response_model=RobloxUser)
@@ -26,8 +26,7 @@ async def resolve_user(username: str = Query(min_length=1, max_length=20)) -> Ro
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RobloxAPIError as exc:
-        status_code = 404 if str(exc).startswith("No Roblox user was found") else 502
-        raise HTTPException(status_code=status_code, detail=str(exc)) from exc
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
 
 @app.get("/api/roblox/users/{user_id}/avatar", response_model=AvatarMetadata)
@@ -37,7 +36,7 @@ async def get_avatar(user_id: int) -> AvatarMetadata:
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RobloxAPIError as exc:
-        raise HTTPException(status_code=502, detail=str(exc)) from exc
+        raise HTTPException(status_code=exc.status_code, detail=str(exc)) from exc
 
 
 # Keep the static app mounted last so it cannot shadow API routes.
