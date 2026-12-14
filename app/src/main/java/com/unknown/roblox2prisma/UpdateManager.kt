@@ -4,7 +4,6 @@ import android.app.DownloadManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.database.Cursor
 import android.net.Uri
 import android.os.Environment
 import android.provider.Settings
@@ -120,9 +119,18 @@ object AppUpdateManager {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         if (prefs.getLong(KEY_PENDING_DOWNLOAD, -1L) != downloadId) return
         val fileName = prefs.getString(KEY_PENDING_FILE, null) ?: return
+        val manager = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+        val downloadStatus = manager.query(DownloadManager.Query().setFilterById(downloadId)).use { cursor ->
+            if (cursor.moveToFirst()) cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) else -1
+        }
+        if (downloadStatus != DownloadManager.STATUS_SUCCESSFUL) {
+            Toast.makeText(context, "No se pudo completar la descarga de la actualización.", Toast.LENGTH_LONG).show()
+            prefs.edit().remove(KEY_PENDING_DOWNLOAD).remove(KEY_PENDING_FILE).apply()
+            return
+        }
         val file = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), fileName)
         if (!file.exists() || file.length() < 1024L) {
-            Toast.makeText(context, "La descarga de la actualización quedó incompleta.", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, "El APK descargado está incompleto.", Toast.LENGTH_LONG).show()
             prefs.edit().remove(KEY_PENDING_DOWNLOAD).remove(KEY_PENDING_FILE).apply()
             return
         }
