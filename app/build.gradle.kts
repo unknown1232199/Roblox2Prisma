@@ -6,7 +6,7 @@ plugins {
 val apiBaseUrl = providers.gradleProperty("ROBLOX2PRISMA_API_BASE_URL").orElse("").get()
 android {
     namespace = "com.unknown.roblox2prisma"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.unknown.roblox2prisma"
         minSdk = 26
@@ -18,10 +18,10 @@ android {
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
-    kotlinOptions { jvmTarget = "17" }
+    kotlinOptions { jvmTarget = "21" }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
 }
 dependencies {
@@ -33,6 +33,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.0")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("io.github.sceneview:sceneview:4.18.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
 }
