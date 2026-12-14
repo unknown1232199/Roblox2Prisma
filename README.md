@@ -38,7 +38,7 @@ GLB/glTF files are loaded from their persisted Android document URI into the nat
 
 ## Build the Android app
 
-The Android project uses Kotlin, Jetpack Compose, Java 17 and Android SDK 35.
+The Android project uses Kotlin, Jetpack Compose, Java 21 and Android SDK 36.
 
 Set the API URL when building:
 
@@ -49,6 +49,10 @@ gradle --no-daemon assembleDebug -PROBLOX2PRISMA_API_BASE_URL="https://your-api.
 The value must be an HTTPS base URL ending in `/`. GitHub Actions reads the repository variable `ROBLOX2PRISMA_API_BASE_URL`. If it is unset, local library features still work, while Roblox lookup explains that the backend has not been configured.
 
 The Android workflow uploads a debug APK as a GitHub Actions artifact. Release signing and update delivery are separate work and are not enabled yet.
+
+## Deploy the backend
+
+A production Dockerfile and Render Blueprint are included. Follow [the backend deployment guide](docs/backend-deployment.md) to publish the FastAPI service, verify `/api/health`, and configure the Android build variable `ROBLOX2PRISMA_API_BASE_URL` in GitHub Actions. The API must be deployed and its HTTPS URL added to the repository variable before Roblox lookup works in a newly built APK.
 
 ## Run the backend locally
 
